@@ -1,0 +1,14 @@
+[package]
+name = "core"
+edition = "2024"
+description = "Magnam Forge core types: message bus, sessions, agents, context handoff"
+
+[dependencies]
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tracing = { workspace = true }
+uuid = { workspace = true }
+chrono = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }

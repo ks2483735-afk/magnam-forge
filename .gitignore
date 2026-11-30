@@ -1,0 +1,27 @@
+# Rust
+/target/
+Cargo.lock
+*.rs.bak
+
+# Node / Tauri
+node_modules/
+package-lock.json
+dist/
+.tauri/
+
+# Env / secrets (never commit keys)
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

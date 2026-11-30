@@ -1,0 +1,43 @@
+[workspace]
+name = "magnam-forge"
+resolver = "2"
+members = [
+    "crates/core",
+    "crates/providers",
+    "crates/tools",
+    "crates/skills",
+    "crates/cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+authors = ["Magnam Forge Contributors"]
+repository = "https://github.com/ks2483735-afk/magnam-forge"
+license = "Apache-2.0"
+description = "Local-first, open-source multi-provider AI agent team"
+homepage = "https://github.com/ks2483735-afk/magnam-forge"
+
+[workspace.dependencies]
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tracing = "0.1"
+tracing-subscriber = "0.3"
+anyhow = "1"
+thiserror = "1"
+uuid = { version = "1", features = ["v4"] }
+chrono = { version = "0.4", features = ["serde"] }
+reqwest = { version = "0.12", features = ["json"] }
+keyring = "1"
+toml = "0.8"
+clap = { version = "4", features = ["derive"] }
+ratatui = { version = "0.28", features = ["crossterm"] }
+git2 = { version = "0.19", features = ["vendored-openssl"] }
+wasmtime = "18"
+rusqlite = { version = "0.33", features = ["bundled"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

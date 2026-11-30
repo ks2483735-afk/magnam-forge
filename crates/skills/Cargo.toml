@@ -1,0 +1,8 @@
+[package]
+name = "skills"
+edition = "2024"
+description = "SKILL.md skill packages, slash commands, marketplace"
+
+[dependencies]
+core = { path = "../core" }
+anyhow = { workspace = true }
