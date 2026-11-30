@@ -1,8 +1,7 @@
 use serde::{Deserialize, Serialize};
 use tracing::{debug, info};
 
-use super::{ChatMessage, ProviderConfig};
-use core::types::ModelInfo;
+use super::ChatMessage;
 
 /// OpenAI-compatible HTTP adapter. Used by APInex and any custom base URL.
 pub struct OpenAICompatibleAdapter {
@@ -86,7 +85,7 @@ impl OpenAICompatibleAdapter {
             .join("\n"))
     }
 
-    pub async fn list_models(&self) -> anyhow::Result<Vec<core::types::ModelInfo>> {
+    pub async fn list_models(&self) -> anyhow::Result<Vec<forge_core::types::ModelInfo>> {
         let url = format!("{}/models", self.base_url);
         let resp = self
             .client
@@ -100,9 +99,9 @@ impl OpenAICompatibleAdapter {
         Ok(parsed
             .data
             .into_iter()
-            .map(|m| core::types::ModelInfo {
-                id: m.id,
-                name: m.id.clone(),
+            .map(|m| forge_core::types::ModelInfo {
+                id: m.id.clone(),
+                name: m.id,
                 context_window: 0, // unknown until provider returns metadata
                 cost_input_per_1m: None,
                 cost_output_per_1m: None,

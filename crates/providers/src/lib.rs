@@ -1,7 +1,7 @@
 pub mod adapter;
 pub mod apinex;
 
-use core::types::{Id, ModelInfo, ProviderConfig, ProviderProtocol};
+use forge_core::types::{ModelInfo, ProviderConfig, ProviderProtocol};
 
 pub trait Provider: Send + Sync {
     fn name(&self) -> &str;

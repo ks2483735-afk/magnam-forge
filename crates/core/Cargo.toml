@@ -1,5 +1,5 @@
 [package]
-name = "core"
+name = "forge_core"
 edition = "2024"
 description = "Magnam Forge core types: message bus, sessions, agents, context handoff"
 
@@ -12,3 +12,5 @@ uuid = { workspace = true }
 chrono = { workspace = true }
 anyhow = { workspace = true }
 thiserror = { workspace = true }
+dashmap = "6"
+tracing-subscriber = { workspace = true }

@@ -4,6 +4,6 @@ edition = "2024"
 description = "Tool runtime: shell, files, git (approval-gated)"
 
 [dependencies]
-core = { path = "../core" }
+forge_core = { path = "../core" }
 tokio = { workspace = true }
 anyhow = { workspace = true }

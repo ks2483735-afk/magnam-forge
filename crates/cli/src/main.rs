@@ -5,7 +5,7 @@ mod events;
 use anyhow::Result;
 use clap::Parser;
 
-use core::init_logging;
+use forge_core::init_logging;
 
 #[derive(Parser, Debug)]
 #[command(author, version, about = "Magnam Forge CLI", long_about = None)]

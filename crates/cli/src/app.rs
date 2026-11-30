@@ -5,13 +5,11 @@ use ratatui::{
     layout::{Constraint, Direction, Layout},
     style::{Color, Modifier, Style},
     text::{Line, Span},
-    widgets::{Block, BorderType, Borders, Paragraph, Scrollbar, ScrollbarOrientation},
+    widgets::{Block, BorderType, Borders, Paragraph},
     Frame, Terminal,
 };
 use std::io;
 use tokio::sync::mpsc;
-
-use providers::{ChatMessage, Provider};
 
 /// Single-agent chat app. Renders a transcript and an input line.
 pub struct App {
@@ -45,7 +43,7 @@ impl App {
         let mut stdout = io::stdout();
         crossterm::execute!(stdout, crossterm::terminal::EnterAlternateScreen)?;
         let backend = CrosstermBackend::new(stdout);
-        let mut terminal = Terminal::new(backend)?;
+        let terminal = Terminal::new(backend)?;
         self.terminal = Some(terminal);
 
         loop {
@@ -57,6 +55,7 @@ impl App {
                         continue;
                     }
                     match key.code {
+                        KeyCode::Esc | KeyCode::Char('q') => break,
                         KeyCode::Char(c) => {
                             self.input.push(c);
                             self.pending = false;
@@ -72,7 +71,6 @@ impl App {
                                 let _ = self.handle_user_input(text).await;
                             }
                         }
-                        KeyCode::Esc | KeyCode::Char('q') => break,
                         KeyCode::Tab => {}
                         _ => {}
                     }
@@ -93,8 +91,10 @@ impl App {
     }
 
     fn render(&mut self) -> Result<()> {
-        let terminal = self.terminal.as_mut().unwrap();
-        terminal.draw(|f| self.ui(f))?;
+        if let Some(mut terminal) = self.terminal.take() {
+            terminal.draw(|f| self.ui(f))?;
+            self.terminal = Some(terminal);
+        }
         Ok(())
     }
 
@@ -133,7 +133,7 @@ impl App {
                     .title(format!("Magnam Forge — {} ({})", self.provider_name, self.model))
                     .title_style(Style::default().fg(Color::Magenta).add_modifier(Modifier::BOLD)),
             )
-            .scroll((self.messages.len() as u16).saturating_sub(1));
+            .scroll(((self.messages.len() as u16).saturating_sub(1), 0));
 
         f.render_widget(transcript, chunks[0]);
 

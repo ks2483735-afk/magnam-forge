@@ -4,7 +4,7 @@ edition = "2024"
 description = "Magnam Forge CLI: ratatui TUI for agent chat"
 
 [dependencies]
-core = { path = "../core" }
+forge_core = { path = "../core" }
 providers = { path = "../providers" }
 tools = { path = "../tools" }
 skills = { path = "../skills" }

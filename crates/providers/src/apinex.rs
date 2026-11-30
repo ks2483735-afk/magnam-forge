@@ -28,7 +28,7 @@ impl Provider for ApinexProvider {
         &self.config
     }
 
-    async fn list_models(&self) -> anyhow::Result<Vec<crate::core::types::ModelInfo>> {
+    async fn list_models(&self) -> anyhow::Result<Vec<forge_core::types::ModelInfo>> {
         self.adapter.list_models().await
     }
 

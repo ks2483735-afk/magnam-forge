@@ -1,17 +1,18 @@
 use crate::types::{Agent, Id, Message, MessageKind};
-use anyhow::{bail, Result};
+use anyhow::Result;
 use dashmap::DashMap;
 use std::sync::Arc;
 use tokio::sync::broadcast;
-use tracing::{debug, info};
+use tracing::debug;
 
 /// Broadcast-based message bus. Agents subscribe to topics they care about
 /// and publish messages that are routed by `to_agent`.
-#[derive(Debug, Clone)]
+#[derive(Clone)]
 pub struct Bus {
     inner: Arc<BusInner>,
 }
 
+#[derive(Debug, Clone)]
 struct BusInner {
     subscribers: DashMap<String, Vec<broadcast::Sender<Message>>>,
     tx: broadcast::Sender<Message>,
@@ -36,11 +37,13 @@ impl Bus {
 
     pub fn subscribe(&self, agent_name: &str) -> broadcast::Receiver<Message> {
         let rx = self.inner.tx.subscribe();
+        // Keep a clone of the sender so we can re-broadcast to specific agents
+        let tx_clone = self.inner.tx.clone();
         self.inner
             .subscribers
             .entry(agent_name.to_string())
             .or_default()
-            .push(rx.clone_sender().unwrap());
+            .push(tx_clone);
         debug!("subscribed agent {}", agent_name);
         rx
     }
